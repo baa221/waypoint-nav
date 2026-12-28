@@ -1,1 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Waypoint Compass Navigator</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Waypoint Navigator</h1>
+      <div id="gps-status" class="status-badge">Waiting for GPS...</div>
+    </header>
+
+    <section class="card">
+      <h2>Current GPS Position</h2>
+      <div class="coords-grid">
+        <div><span>Latitude:</span> <strong id="cur-lat">--</strong></div>
+        <div><span>Longitude:</span> <strong id="cur-lng">--</strong></div>
+        <div><span>Accuracy:</span> <strong id="cur-acc">--</strong></div>
+      </div>
+
+      <form id="save-form">
+        <input type="text" id="loc-name" placeholder="Location Name (e.g., Farm Gate)" required />
+        <input type="text" id="loc-notes" placeholder="Optional notes..." />
+        <button type="submit" id="save-btn" disabled>Save Current Pin</button>
+      </form>
+    </section>
+
+    <section id="nav-panel" class="card hidden">
+      <div class="nav-header">
+        <div>
+          <span class="label">Navigating to:</span>
+          <h2 id="target-name">--</h2>
+        </div>
+        <button id="stop-nav-btn" class="btn-danger">Stop</button>
+      </div>
+
+      <button id="compass-perm-btn" class="btn-secondary hidden">Enable Compass Sensor</button>
+
+      <div class="compass-box">
+        <div id="compass-arrow" class="arrow">▲</div>
+      </div>
+
+      <div class="nav-metrics">
+        <div class="metric">
+          <span class="metric-val" id="dist-display">--</span>
+          <span class="metric-lbl">Distance</span>
+        </div>
+        <div class="metric">
+          <span class="metric-val" id="bearing-display">--</span>
+          <span class="metric-lbl">Bearing</span>
+        </div>
+      </div>
+      <p id="arrival-banner" class="arrival hidden">You have arrived at your destination!</p>
+    </section>
+
+    <section class="card">
+      <h2>Saved Waypoints</h2>
+      <ul id="locations-list" class="loc-list">
+        <li class="empty-msg">Loading saved locations...</li>
+      </ul>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
 
